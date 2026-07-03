@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /podminky.html
+Disallow: /soukromi.html

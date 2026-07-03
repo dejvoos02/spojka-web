@@ -3,29 +3,38 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>SPOJKA — tichý motor pro objednávky přepravy</title>
+    <title>SPOJKA — objednávky z e-mailu do Excelu a faktury v Pohodě bez přepisování</title>
     <meta
       name="description"
-      content="SPOJKA je připravovaná automatizace pro české dopravce: e-mailové PDF objednávky zapíše do Excel plachty a po doručení připraví koncept faktury v Pohodě. Vždy s lidskou kontrolou."
+      content="SPOJKA automaticky přepíše PDF objednávky z e-mailu do vaší excelové evidence a připraví koncept faktury v Pohodě. Vždy s lidskou kontrolou. První nasazení ladíme s autodopravci."
     />
     <meta name="theme-color" content="#10231f" />
-    <meta property="og:title" content="SPOJKA — objednávky do plachty a faktury bez přepisování" />
+    <meta property="og:title" content="SPOJKA — objednávky do Excelu a faktury bez přepisování" />
     <meta
       property="og:description"
-      content="Neviditelný motor pro malé a střední dopravce. E-mail, Excel a Pohoda zůstávají. Ruční přepis mizí."
+      content="Tichý motor mezi e-mailem, Excelem a Pohodou. PDF objednávky se přestanou přepisovat ručně. Prvních 14 dní zdarma."
     />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="cs_CZ" />
     <meta property="og:image" content="assets/spojka-hero.jpg" />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
-    />
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/space-grotesk-latin.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/space-grotesk-latin-ext.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-latin.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-latin-ext.woff2" crossorigin />
     <link rel="preload" as="image" href="assets/spojka-hero.jpg" />
     <link rel="stylesheet" href="styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "SPOJKA",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Windows",
+        "description": "Automatizace přepisu PDF objednávek z e-mailu do excelové evidence a příprava konceptů faktur v Pohodě, vždy s lidskou kontrolou.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CZK", "description": "Prvních 14 dní zkušebního provozu zdarma, poté individuální cena." }
+      }
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#top">Přeskočit na obsah</a>
@@ -38,9 +47,9 @@
       <nav class="main-nav" aria-label="Hlavní navigace">
         <a href="#jak">Jak to funguje</a>
         <a href="#bezpecnost">Bezpečnost</a>
-        <a href="#pilot">Pilot</a>
+        <a href="#spoluprace">Spolupráce</a>
       </nav>
-      <a class="nav-cta" href="#pilot">Domluvit pilot</a>
+      <a class="nav-cta" href="#pilot">Vyzkoušet zdarma</a>
     </header>
 
     <main id="top">
@@ -51,24 +60,25 @@
           width="1672"
           height="941"
           fetchpriority="high"
-          alt="Dispečerský stůl s objednávkami přepravy, plachtou a fakturačními podklady"
+          alt="Kancelářský stůl s objednávkami, excelovou evidencí a fakturačními podklady"
         />
         <div class="hero-shade" aria-hidden="true"></div>
         <div class="hero-content">
-          <p class="eyebrow">Pro české dopravce s 10–50 vozidly</p>
-          <h1 id="hero-title">Objednávky z&nbsp;e&#8209;mailu rovnou do plachty. Faktury bez přepisování.</h1>
+          <p class="eyebrow">Pro firmy, kde se PDF objednávky přepisují ručně</p>
+          <h1 id="hero-title">Objednávky z&nbsp;e&#8209;mailu rovnou do Excelu. Faktury v&nbsp;Pohodě bez přepisování.</h1>
           <p class="hero-copy">
-            SPOJKA je tichý motor mezi e-mailem, Excelem a Pohodou. PDF objednávku přečte,
-            zapíše do plachty a po doručení připraví koncept faktury ke kontrole účetní.
+            SPOJKA je tichý motor mezi e-mailovou schránkou, vaší excelovou evidencí a Pohodou.
+            PDF objednávku přečte, zapíše řádek a po dokončení zakázky připraví koncept faktury
+            ke kontrole účetní.
           </p>
           <div class="hero-actions" aria-label="Primární akce">
-            <a class="button primary" href="#pilot">Domluvit pilotní instalaci</a>
+            <a class="button primary" href="#pilot">Vyzkoušet 14 dní zdarma</a>
             <a class="button secondary" href="#jak">Ukázat princip</a>
           </div>
           <dl class="hero-proof" aria-label="Klíčové vlastnosti">
             <div>
               <dt>0</dt>
-              <dd>nových účtů a aplikací pro dispečery</dd>
+              <dd>nových účtů a aplikací pro váš tým</dd>
             </div>
             <div>
               <dt>1</dt>
@@ -85,7 +95,7 @@
       <section class="pilot-note" aria-label="Stav produktu">
         <div class="section-inner pilot-note-inner">
           <strong>Pilotní fáze:</strong>
-          <span>Stránka popisuje připravované nasazení. Cílem pilotu je ověřit přesnost na reálných PDF a doladit workflow konkrétní dopravní firmy.</span>
+          <span>Aplikace je ve vývoji. První vlnu nasazení ladíme s autodopravci a speditéry — princip ale platí všude, kde PDF objednávky končí v Excelu a fakturách v Pohodě.</span>
         </div>
       </section>
 
@@ -93,23 +103,23 @@
         <div class="section-inner split">
           <div>
             <p class="eyebrow dark">Problém, který se opakuje denně</p>
-            <h2 id="pain-title">Objednávka přijde jako PDF. Auto odjede. Administrativa zůstane.</h2>
+            <h2 id="pain-title">Objednávka přijde jako PDF. Zakázka se udělá. Administrativa zůstane.</h2>
           </div>
           <div class="pain-list">
             <article>
               <span class="metric" aria-hidden="true">01</span>
-              <h3>Ruční přepis do plachty</h3>
-              <p>Každá spedice má jiný formulář. Číslo objednávky, cena, termíny, SPZ a stojné se znovu opisují do Excelu.</p>
+              <h3>Ruční přepis do evidence</h3>
+              <p>Každý odesílatel má jiný formulář. Číslo objednávky, cena, termíny a zvláštní podmínky se znovu opisují do Excelu.</p>
             </article>
             <article>
               <span class="metric" aria-hidden="true">02</span>
               <h3>Faktura vzniká, „až bude chvíle“</h3>
-              <p>Odkládaná fakturace posouvá den vystavení — a s ním celou splatnost. Při 60denních splatnostech to cash flow pocítí okamžitě.</p>
+              <p>Odkládaná fakturace posouvá den vystavení — a s ním celou splatnost. Při 30–60denních splatnostech to cash flow pocítí okamžitě.</p>
             </article>
             <article>
               <span class="metric" aria-hidden="true">03</span>
               <h3>Chyby restartují čekání na peníze</h3>
-              <p>Špatné číslo objednávky nebo cena vrátí fakturu zpět. Oprava je drobnost, dalších 60 dní čekání je velký problém.</p>
+              <p>Špatné číslo objednávky nebo cena vrátí fakturu zpět. Oprava je drobnost, další týdny čekání jsou velký problém.</p>
             </article>
           </div>
         </div>
@@ -121,7 +131,7 @@
             <p class="eyebrow dark">Jak to funguje</p>
             <h2 id="flow-title">SPOJKA se vloží mezi e-mail, Excel a Pohodu.</h2>
             <p>
-              Nenahrazuje dispečera, účetní ani Pohodu. Jen odstraňuje nejdražší rutinu:
+              Nenahrazuje vaše lidi ani Pohodu. Jen odstraňuje nejdražší rutinu:
               opisování stejné informace na tři místa.
             </p>
           </div>
@@ -130,7 +140,7 @@
             <article class="flow-step">
               <span class="step-number" aria-hidden="true">1</span>
               <h3>Objednávka přijde e-mailem</h3>
-              <p>SPOJKA sleduje vyhrazenou schránku a vyzvedne PDF objednávku přepravy. Nic se nikam nepřeposílá ručně.</p>
+              <p>SPOJKA sleduje vyhrazenou schránku a vyzvedne PDF objednávku. Nic se nikam nepřeposílá ručně.</p>
             </article>
             <article class="flow-step">
               <span class="step-number" aria-hidden="true">2</span>
@@ -139,13 +149,13 @@
             </article>
             <article class="flow-step">
               <span class="step-number" aria-hidden="true">3</span>
-              <h3>Řádek se zapíše do plachty</h3>
-              <p>Excel může zůstat otevřený. Když je soubor zamčený, řádek počká ve frontě a zapíše se hned, jak to jde. Nic se neztrácí.</p>
+              <h3>Řádek se zapíše do vašeho Excelu</h3>
+              <p>Sešit může zůstat otevřený — když je zamčený, řádek počká ve frontě a zapíše se hned, jak to jde. Nic se neztrácí. U dopravců je to plachta, jinde kniha zakázek.</p>
             </article>
             <article class="flow-step">
               <span class="step-number" aria-hidden="true">4</span>
-              <h3>Po doručení vznikne koncept faktury</h3>
-              <p>Jakmile dispečer v plachtě označí doručení, v Pohodě se připraví návrh faktury. Účetní ho před odesláním vždy vidí.</p>
+              <h3>Po dokončení vznikne koncept faktury</h3>
+              <p>Jakmile v evidenci označíte zakázku jako dokončenou, v Pohodě se připraví návrh faktury. Účetní ho před odesláním vždy vidí.</p>
             </article>
           </div>
         </div>
@@ -158,8 +168,8 @@
             <h2 id="shield-title">Robot nemá poslední slovo. To je pointa.</h2>
             <p>
               SPOJKA je navržená tak, aby nejistá data neprošla dál. Když si model není jistý,
-              když cena nesedí, když je měna mimo pilotní rozsah nebo chybí klíčové pole,
-              řádek skončí ve stavu KONTROLA a faktura se vůbec negeneruje.
+              když cena nesedí nebo chybí klíčové pole, řádek skončí ve stavu KONTROLA
+              a faktura se vůbec negeneruje.
             </p>
           </div>
           <div class="shield-panel" aria-label="Kontrolní principy">
@@ -186,21 +196,21 @@
       <section class="section security-section" aria-labelledby="security-title">
         <div class="section-inner security-layout">
           <div class="section-heading compact">
-            <p class="eyebrow dark">Bezpečnostní rámec pilotu</p>
+            <p class="eyebrow dark">Bezpečnostní rámec</p>
             <h2 id="security-title">Citlivá data nemají končit v černé skříňce.</h2>
             <p>
-              Pilotní nasazení běží lokálně na kancelářském počítači dopravce, s auditní stopou
+              Nasazení běží lokálně na kancelářském počítači vaší firmy, s auditní stopou
               v logu a jasným pravidlem: automatizace připravuje podklady, člověk schvaluje výsledek.
             </p>
           </div>
           <div class="security-grid">
             <article>
               <h3>Lokální provoz</h3>
-              <p>Služba běží u dopravce vedle jeho plachty a Pohody. Tato webová stránka není provozní aplikace a žádná data objednávek se přes ni neposílají.</p>
+              <p>Služba běží u vás, vedle vaší evidence a Pohody. Tato webová stránka není provozní aplikace a žádná data objednávek se přes ni neposílají.</p>
             </article>
             <article>
               <h3>Žádné uživatelské účty</h3>
-              <p>Dispečer se neučí nový systém. V pilotu se řeší konkrétní tok dokumentů, ne další portál s hesly.</p>
+              <p>Váš tým se neučí nový systém. Řeší se konkrétní tok dokumentů, ne další portál s hesly.</p>
             </article>
             <article>
               <h3>Audit místo magie</h3>
@@ -219,11 +229,11 @@
           <div class="economics-grid">
             <article>
               <h3>Méně opisování</h3>
-              <p>Dispečer nevyrábí řádky v plachtě ručně z PDF. Kontroluje výjimky, nepřepisuje rutinu.</p>
+              <p>Nikdo nevyrábí řádky v Excelu ručně z PDF. Lidé kontrolují výjimky, nepřepisují rutinu.</p>
             </article>
             <article>
               <h3>Rychlejší fakturace</h3>
-              <p>Doručená přeprava je připravená k fakturaci dřív, protože podklady už jsou strukturované a zkontrolované.</p>
+              <p>Dokončená zakázka je připravená k fakturaci dřív, protože podklady už jsou strukturované a zkontrolované.</p>
             </article>
             <article>
               <h3>Méně vrácených faktur</h3>
@@ -237,46 +247,79 @@
         </div>
       </section>
 
+      <section class="section trial-section" id="spoluprace" aria-labelledby="trial-title">
+        <div class="section-inner">
+          <div class="section-heading compact">
+            <p class="eyebrow dark">Jak spolupráce funguje</p>
+            <h2 id="trial-title">Prvních 14 dní zdarma. Na vašich skutečných objednávkách.</h2>
+            <p>
+              Přes web se nic neobjednává a nikde nezadáváte kartu. Vyzkoušíte si SPOJKU
+              ve vlastním provozu a teprve potom se bavíme o penězích.
+            </p>
+          </div>
+          <div class="trial-grid">
+            <article class="trial-step">
+              <span class="step-number" aria-hidden="true">1</span>
+              <h3>Ozvete se</h3>
+              <p>Vyplníte formulář níže. Domluvíme si krátký hovor a projdeme, jak k vám objednávky chodí a jak vypadá vaše evidence.</p>
+            </article>
+            <article class="trial-step">
+              <span class="step-number" aria-hidden="true">2</span>
+              <h3>14 dní zkušebního provozu zdarma</h3>
+              <p>Nasadíme SPOJKU na váš počítač, doladíme šablony vašich odesílatelů a necháme ji běžet vedle stávajícího postupu. Bez závazku.</p>
+            </article>
+            <article class="trial-step">
+              <span class="step-number" aria-hidden="true">3</span>
+              <h3>Pokračujeme, jen když to dává smysl</h3>
+              <p>Po zkušebním období se domluvíme na ceně individuálně podle objemu objednávek a počtu šablon. Když to nesedne, prostě to vypneme.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <section class="section pilot-section" id="pilot" aria-labelledby="pilot-title">
         <div class="section-inner pilot-layout">
           <div>
-            <p class="eyebrow">Pilotní nasazení se připravuje</p>
-            <h2 id="pilot-title">Hledáme několik dopravců, u kterých se přesnost ověří na skutečných PDF.</h2>
+            <p class="eyebrow">Přihlášky do první vlny</p>
+            <h2 id="pilot-title">Začínáme tam, kde přepisování bolí nejvíc.</h2>
             <p>
-              Pilot dává smysl tam, kde už dnes chodí objednávky e-mailem, vede se Excel plachta
-              a fakturuje se v Pohodě. Cílem není změnit firmu — cílem je odstranit jeden přesně
-              ohraničený, otravný a drahý krok.
+              První vlnu ladíme s autodopravci a speditéry, kde jsme workflow ověřili nejhlouběji.
+              Pokud ale PDF objednávky přepisujete v jiném oboru — výroba, velkoobchod, služby —
+              ozvěte se také. Formulář má pole pro váš obor a ozveme se, jakmile na vás přijde řada.
             </p>
           </div>
-          <form class="interest-box" id="pilot-form" novalidate>
-            <h3>Zájem o pilotní provoz</h3>
+          <!-- data-endpoint: vloz URL Formspree/Web3Forms a formular odesila primo (viz README);
+               prazdne = fallback na predvyplneny e-mail. -->
+          <form class="interest-box" id="pilot-form" data-endpoint="" novalidate>
+            <h3>Zájem o zkušební provoz zdarma</h3>
             <label for="f-firma">
               Firma
-              <input id="f-firma" name="firma" required maxlength="120" autocomplete="organization" placeholder="AutoDoprava Novák s.r.o." />
+              <input id="f-firma" name="firma" required maxlength="120" autocomplete="organization" placeholder="Vaše firma s.r.o." />
             </label>
             <label for="f-email">
               E-mail
-              <input id="f-email" name="email" type="email" required maxlength="160" autocomplete="email" placeholder="dispecink@firma.cz" />
+              <input id="f-email" name="email" type="email" required maxlength="160" autocomplete="email" placeholder="jmeno@firma.cz" />
             </label>
-            <label for="f-vozidel">
-              Počet vozidel
-              <select id="f-vozidel" name="vozidel">
-                <option>10–20</option>
-                <option>21–35</option>
-                <option>36–50</option>
-                <option>více než 50</option>
+            <label for="f-obor">
+              Obor
+              <select id="f-obor" name="obor">
+                <option>Autodoprava / spedice</option>
+                <option>Výroba</option>
+                <option>Velkoobchod / distribuce</option>
+                <option>Služby</option>
+                <option>Jiný obor</option>
               </select>
             </label>
             <label class="hp" aria-hidden="true">
               Nechte prázdné
               <input name="web" tabindex="-1" autocomplete="off" />
             </label>
-            <button type="submit">Odeslat zájem</button>
+            <button type="submit">Mám zájem o 14 dní zdarma</button>
             <p class="form-status" role="status" aria-live="polite"></p>
             <p class="form-note">
               Odesláním se otevře váš e-mailový klient s předvyplněnou zprávou pro
               <a href="mailto:pilot@spojka.cz">pilot@spojka.cz</a>.
-              Údaje z formuláře použijeme výhradně k domluvě pilotního provozu a nikomu je nepředáme.
+              S údaji nakládáme podle <a href="soukromi.html">zásad ochrany osobních údajů</a>.
             </p>
           </form>
         </div>
@@ -285,25 +328,29 @@
       <section class="section faq-section" aria-labelledby="faq-title">
         <div class="section-inner faq-layout">
           <div>
-            <p class="eyebrow dark">Otázky před pilotem</p>
+            <p class="eyebrow dark">Časté otázky</p>
             <h2 id="faq-title">Málo slibů. Hodně kontroly.</h2>
           </div>
           <div class="faq-list">
+            <details>
+              <summary>Kolik to stojí?</summary>
+              <p>Prvních 14 dní provozu na vašich datech je zdarma a bez závazku. Potom se domluvíme individuálně podle objemu objednávek a počtu šablon odesílatelů. Přes web se nic neobjednává a neplatí.</p>
+            </details>
             <details>
               <summary>Nahradí SPOJKA Pohodu?</summary>
               <p>Ne. Pohoda zůstává účetním systémem. SPOJKA připravuje XML import konceptu faktury, který účetní zkontroluje a sama odešle.</p>
             </details>
             <details>
-              <summary>Bude mít dispečer další aplikaci?</summary>
-              <p>Ne. Vstupem je e-mailová schránka, výstupem jeho vlastní Excel plachta a jeden ranní souhrnný e-mail.</p>
+              <summary>Bude mít náš tým další aplikaci?</summary>
+              <p>Ne. Vstupem je e-mailová schránka, výstupem váš vlastní Excel a jeden ranní souhrnný e-mail.</p>
             </details>
             <details>
               <summary>Co když model špatně přečte cenu?</summary>
-              <p>Kritická pole musí projít deterministickou validací. Nejistota, chyba nebo hodnota mimo rozsah pilotu končí ve stavu KONTROLA — a faktura se negeneruje.</p>
+              <p>Kritická pole musí projít deterministickou validací. Nejistota, chyba nebo hodnota mimo povolený rozsah končí ve stavu KONTROLA — a faktura se negeneruje.</p>
             </details>
             <details>
-              <summary>Proč cílíte na malé a střední dopravce?</summary>
-              <p>Protože mají reálný objem objednávek, ale nechtějí kvůli jednomu přepisovacímu problému měnit celý provozní stack.</p>
+              <summary>Proč začínáte u autodopravců?</summary>
+              <p>Protože tam je přepisovací rutina nejvyhrocenější: desítky objednávek týdně, každá spedice s vlastní šablonou a 60denní splatnosti. Princip ale funguje všude, kde PDF objednávky končí v Excelu a Pohodě.</p>
             </details>
           </div>
         </div>
@@ -316,13 +363,16 @@
           <span class="brand-mark" aria-hidden="true">S</span>
           <span>SPOJKA</span>
         </a>
-        <p>Tichý motor mezi objednávkou, plachtou a fakturou.</p>
+        <p>Tichý motor mezi objednávkou, Excelem a fakturou.</p>
         <a href="mailto:pilot@spojka.cz">pilot@spojka.cz</a>
       </div>
       <div class="legal-line">
         <span>© 2026 SPOJKA. Všechna práva vyhrazena.</span>
-        <span>Informační stránka pilotního projektu — nejde o nabídku účetního provozu bez lidské kontroly.</span>
-        <span>Osobní údaje z formuláře slouží jen k domluvě pilotu; na vyžádání je kdykoli smažeme.</span>
+        <span>Informační stránka produktu ve vývoji — přes web nelze nic objednat ani platit.</span>
+        <span class="legal-links">
+          <a href="podminky.html">Podmínky použití</a>
+          <a href="soukromi.html">Ochrana osobních údajů</a>
+        </span>
       </div>
     </footer>
 

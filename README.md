@@ -1,34 +1,44 @@
 # SPOJKA Website
 
-Staticka informativni landing page pro pilotni launch SPOJKA.
+Staticka produkcni landing page: obecna bolest (PDF objednavky → Excel → Pohoda),
+autodoprava jako prvni vlna, formular zajmu o 14denni trial. Zadny prodej pres web.
+
+## Struktura
+
+- `index.html` — hlavni stranka (hero, princip, bezpecnost, trial, formular, FAQ)
+- `podminky.html`, `soukromi.html` — pravni stranky (noindex)
+- `404.html`, `robots.txt`, `vercel.json` (security hlavicky + cache)
+- `script.js` — header, kotvy, formular (validace, honeypot, mailto)
+- `assets/fonts/` — self-hostovane fonty Inter + Space Grotesk (GDPR: zadne treti strany)
 
 ## Spusteni lokalne
 
-Otevri `index.html` v prohlizeci, nebo ze slozky `website/` pust libovolny static server.
+`python -m http.server 4173 --directory website` (nebo `.claude/launch.json` → server „website").
 
-## Deploy na Vercel
+## PRED NASAZENIM — povinny checklist
 
-1. Vercel import projektu.
-2. Jako root directory nastav `website`.
-3. Build command nech prazdny.
-4. Output directory nech prazdny nebo `.`.
-
-## Pred ostrym sdilenim
-
-- Vyměň `pilot@spojka.cz` za reálný kontakt (je v `index.html` a `script.js` — konstanta `CONTACT`).
-- Dopln realne reference az po pilotu.
-- Pokud vznikne domena, pridej canonical URL a absolutni Open Graph URL.
-- Text drzi konzervativni ton: produkt se launchuje, neslibuje hotovou automatizaci bez kontroly.
-- Az bude backend/formularova sluzba, vymen `submitLead()` ve `script.js` (ted sklada mailto).
+1. **Domena** — `spojka.cz` je nejspis obsazena; zkontroluj a vyber variantu
+   (napr. `spojka.app`, `getspojka.cz`, `spojka-app.cz`) u registratora (WEDOS/Forpsi, ~150–400 Kc/rok).
+2. **E-mail** — zrid schranku na vlastni domene:
+   - nejlevneji: e-mail hosting u registratora domeny (WEDOS/Forpsi, zdarma az ~30 Kc/mes), nebo
+   - Zoho Mail (free tier pro vlastni domenu), nebo Google Workspace (~140 Kc/mes).
+   - Nastav SPF/DKIM zaznamy podle navodu poskytovatele (jinak konci odpovedi ve spamu).
+3. **Vymen `pilot@spojka.cz`** za realnou adresu — je na 3 mistech:
+   `index.html` (2× mailto + form-note), `podminky.html`, `soukromi.html`, a konstanta `CONTACT` ve `script.js`.
+4. **Doplnit `[DOPLNIT: ...]`** v `podminky.html` a `soukromi.html` — jmeno/nazev, ICO, sidlo provozovatele.
+5. **Open Graph** — po nasazeni zmen `og:image` na absolutni URL (`https://domena.cz/assets/spojka-hero.jpg`)
+   a pridej `<link rel="canonical" href="https://domena.cz/">`.
+6. Vercel: import repa, root directory `website`, build command prazdny.
 
 ## Bezpecnost
 
-- `vercel.json` nastavuje CSP, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy, HSTS a COOP.
-- Formular ma honeypot proti botum a nikam neposila data — jen sklada predvyplneny e-mail.
-- Zadne cookies, zadny tracking, zadne third-party skripty (jen Google Fonts CSS/fonty).
+- `vercel.json`: CSP (vse `'self'`, zadne inline skripty, zadne treti strany), X-Frame-Options DENY,
+  nosniff, Referrer-Policy, Permissions-Policy, HSTS, COOP; immutable cache na `/assets`.
+- Formular nikam neposila data — sklada mailto ve vlastnim prohlizeci navstevnika; honeypot proti botum.
+- Zadne cookies, zadna analytika, fonty i obrazky self-hosted → GDPR sekce v `soukromi.html` je pravdiva.
+  Pokud pridas analytiku, MUSIS aktualizovat `soukromi.html` (a pravdepodobne cookie listu).
 
-## Assety
+## Az bude backend / formularova sluzba
 
-- `assets/spojka-hero.jpg` — hero (komprimovany JPEG ~160 KB, drive 1,9 MB PNG).
-- `assets/favicon.svg` — favicon.
-- Fonty: Space Grotesk (nadpisy) + Inter (text) pres Google Fonts, vc. ceske diakritiky (latin-ext).
+Vymen funkci `submitLead()` ve `script.js` za POST na endpoint; zbytek formulare (validace,
+honeypot, stavy) zustava. Pripadne pridej `connect-src` do CSP.
