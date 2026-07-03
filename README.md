@@ -1,44 +1,123 @@
 # SPOJKA Website
 
-Staticka produkcni landing page: obecna bolest (PDF objednavky → Excel → Pohoda),
-autodoprava jako prvni vlna, formular zajmu o 14denni trial. Zadny prodej pres web.
+Statická landing page projektu **SPOJKA**.
 
-## Struktura
+Web představuje připravovaný software pro automatizaci zpracování objednávek v autodopravě. Slouží pouze jako informační stránka a sběr zájemců o pilotní provoz.
 
-- `index.html` — hlavni stranka (hero, princip, bezpecnost, trial, formular, FAQ)
-- `podminky.html`, `soukromi.html` — pravni stranky (noindex)
-- `404.html`, `robots.txt`, `vercel.json` (security hlavicky + cache)
-- `script.js` — header, kotvy, formular (validace, honeypot, mailto)
-- `assets/fonts/` — self-hostovane fonty Inter + Space Grotesk (GDPR: zadne treti strany)
+---
 
-## Spusteni lokalne
+## Tech Stack
 
-`python -m http.server 4173 --directory website` (nebo `.claude/launch.json` → server „website").
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- Vercel
 
-## PRED NASAZENIM — povinny checklist
+Bez frameworků a build procesu.
 
-1. **Domena** — `spojka.cz` je nejspis obsazena; zkontroluj a vyber variantu
-   (napr. `spojka.app`, `getspojka.cz`, `spojka-app.cz`) u registratora (WEDOS/Forpsi, ~150–400 Kc/rok).
-2. **E-mail** — zrid schranku na vlastni domene:
-   - nejlevneji: e-mail hosting u registratora domeny (WEDOS/Forpsi, zdarma az ~30 Kc/mes), nebo
-   - Zoho Mail (free tier pro vlastni domenu), nebo Google Workspace (~140 Kc/mes).
-   - Nastav SPF/DKIM zaznamy podle navodu poskytovatele (jinak konci odpovedi ve spamu).
-3. **Vymen `pilot@spojka.cz`** za realnou adresu — je na 3 mistech:
-   `index.html` (2× mailto + form-note), `podminky.html`, `soukromi.html`, a konstanta `CONTACT` ve `script.js`.
-4. **Doplnit `[DOPLNIT: ...]`** v `podminky.html` a `soukromi.html` — jmeno/nazev, ICO, sidlo provozovatele.
-5. **Open Graph** — po nasazeni zmen `og:image` na absolutni URL (`https://domena.cz/assets/spojka-hero.jpg`)
-   a pridej `<link rel="canonical" href="https://domena.cz/">`.
-6. Vercel: import repa, root directory `website`, build command prazdny.
+---
 
-## Bezpecnost
+## Struktura projektu
 
-- `vercel.json`: CSP (vse `'self'`, zadne inline skripty, zadne treti strany), X-Frame-Options DENY,
-  nosniff, Referrer-Policy, Permissions-Policy, HSTS, COOP; immutable cache na `/assets`.
-- Formular nikam neposila data — sklada mailto ve vlastnim prohlizeci navstevnika; honeypot proti botum.
-- Zadne cookies, zadna analytika, fonty i obrazky self-hosted → GDPR sekce v `soukromi.html` je pravdiva.
-  Pokud pridas analytiku, MUSIS aktualizovat `soukromi.html` (a pravdepodobne cookie listu).
+```
+website/
+├── assets/
+│   ├── fonts/
+│   ├── favicon.svg
+│   └── spojka-hero.jpg
+├── index.html
+├── podminky.html
+├── soukromi.html
+├── 404.html
+├── robots.txt
+├── styles.css
+├── script.js
+└── vercel.json
+```
 
-## Az bude backend / formularova sluzba
+---
 
-Vymen funkci `submitLead()` ve `script.js` za POST na endpoint; zbytek formulare (validace,
-honeypot, stavy) zustava. Pripadne pridej `connect-src` do CSP.
+## Lokální spuštění
+
+Python:
+
+```bash
+python -m http.server 4173 --directory website
+```
+
+Poté otevři:
+
+```
+http://localhost:4173
+```
+
+---
+
+## Deployment
+
+Projekt je připraven pro Vercel.
+
+- Framework Preset: Other
+- Root Directory: `website`
+- Build Command: _(prázdné)_
+- Output Directory: _(prázdné)_
+
+Každý push do `main` automaticky vytvoří nový deployment.
+
+---
+
+## Bezpečnost
+
+Projekt používá:
+
+- Content Security Policy (CSP)
+- Strict Transport Security (HSTS)
+- X-Frame-Options
+- X-Content-Type-Options
+- Referrer Policy
+- Permissions Policy
+- dlouhodobé cachování statických assetů
+
+Veškeré fonty jsou hostované lokálně.
+
+Projekt nepoužívá:
+
+- Google Fonts
+- Google Analytics
+- cookies
+- externí JavaScript
+
+---
+
+## Kontaktní formulář
+
+Aktuálně formulář neodesílá data na server.
+
+Po validaci vytvoří `mailto:` odkaz a otevře výchozí e-mailový klient uživatele.
+
+Pokud bude přidán backend, stačí upravit funkci:
+
+```
+submitLead()
+```
+
+v `script.js`.
+
+---
+
+## Před nasazením produkce
+
+- koupit vlastní doménu
+- vytvořit produkční e-mail
+- nastavit SPF a DKIM
+- aktualizovat kontaktní e-mail
+- doplnit údaje provozovatele v právních stránkách
+- nastavit Open Graph obrázek
+- přidat canonical URL
+
+---
+
+## Licence
+
+Copyright © 2026 SPOJKA.
+All rights reserved.
